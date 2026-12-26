@@ -3,11 +3,10 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![HF Spaces](https://img.shields.io/badge/🤗%20Spaces-detrflow-yellow)](https://huggingface.co/spaces/umutonuryasar/detrflow)
 
 ## Abstract
 
-RT-DETR is a transformer-based object detector that eliminates non-maximum suppression through bipartite set matching, achieving real-time inference speeds without the hand-crafted post-processing required by YOLO-style models. This repository is an inference and serving stack around the pretrained Hugging Face RT-DETR checkpoint: a predictor with FP16 support, COCO evaluation, a latency benchmark, a FastAPI service with Docker, and a Gradio demo. It also contains a from-scratch DETR-style Hungarian matcher and SetCriterion and a fine-tuning script; that training path is experimental and has not produced a result (see [Status](#status)).
+RT-DETR is a transformer-based object detector that eliminates non-maximum suppression through bipartite set matching, achieving real-time inference speeds without the hand-crafted post-processing required by YOLO-style models. This repository is an inference and serving stack around the pretrained Hugging Face RT-DETR checkpoint: a predictor with FP16 support, COCO evaluation, a latency benchmark, a FastAPI service with Docker, and a Gradio demo. It also contains a from-scratch DETR-style Hungarian matcher and SetCriterion and a fine-tuning script; that training path is experimental: its one completed fine-tune made the checkpoint worse (see [the negative result](#june-2026-fine-tune-a-negative-result)), and the current code does not run end to end (see [Status](#status)).
 
 > Related: [rt-detr-kd](https://github.com/umutonuryasar/rt-detr-kd), a controlled
 > knowledge-distillation study on RT-DETR.
@@ -18,7 +17,7 @@ RT-DETR is a transformer-based object detector that eliminates non-maximum suppr
 | ---------------------- | ---------------------------------------------------------------- |
 | `inference/`           | `RTDetrPredictor` — wraps HuggingFace RT-DETR with FP16 support  |
 | `api/`                 | FastAPI service with `/predict` (multipart upload) and `/health` |
-| `demo/`                | Gradio web app hosted on HuggingFace Spaces                      |
+| `demo/`                | Gradio web app (runs locally)                                    |
 | `scripts/train.py`     | COCO fine-tuning script (experimental — see [Status](#status))   |
 | `scripts/evaluate.py`  | COCO val2017 mAP evaluation via pycocotools                      |
 | `scripts/benchmark.py` | Latency/FPS benchmark with p50/p95/p99 percentile reporting      |
@@ -43,8 +42,6 @@ python demo/app.py
 ```
 
 Opens a Gradio interface at `http://localhost:7860`. Upload an image and adjust the confidence threshold slider to filter detections.
-
-The live demo is also available on [HuggingFace Spaces](https://huggingface.co/spaces/umutonuryasar/detrflow).
 
 ### REST API (Docker)
 
